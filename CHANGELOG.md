@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## v0.10.0
+
+> [!WARNING]
+> Action required: this release has breaking changes. Each one under [Breaking changes](#breaking-changes) says what changed.
+
+Breaking 1
+
+### Breaking changes
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flipbook-labs/code-quality/main/.changes/assets/kind-rules-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/flipbook-labs/code-quality/main/.changes/assets/kind-rules-light.svg" /><img src="https://raw.githubusercontent.com/flipbook-labs/code-quality/main/.changes/assets/kind-rules-light.png" alt="Lint rules" height="18" align="texttop" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flipbook-labs/code-quality/main/.changes/assets/flag-breaking-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/flipbook-labs/code-quality/main/.changes/assets/flag-breaking-light.svg" /><img src="https://raw.githubusercontent.com/flipbook-labs/code-quality/main/.changes/assets/flag-breaking-light.png" alt="Breaking" height="18" align="texttop" /></picture> Run Roblox's engine API lint rules (`Roblox/roblox-api-lints`) from `CodeQuality.lint` and replace overlapping rules. ([#66](https://github.com/flipbook-labs/code-quality/pull/66))
+
+`CodeQuality.lint` now runs `Roblox/roblox-api-lints`'s default `rules` alongside CodeQuality's own rules, while keeping Roblox's `optional_rules` off by default. `CodeQuality.ROBLOX_RULES_PATH` and `CodeQuality.ROBLOX_OPTIONAL_RULES_PATH` are exported, and `CodeQuality.lint`'s `rules` option now accepts a list of rule paths.
+
+The overlapping CodeQuality rules (`deprecated`, `roblox_incorrect_color3_new_bounds`, `roblox_manual_fromscale_or_fromoffset`, and `roblox_suspicious_udim2_new`) have been removed in favor of Roblox's `deprecated_api`, `instance_new_parent_argument`, `color3_new_out_of_range`, `prefer_udim2_from_scale_or_offset`, and `suspicious_udim2_new`, and Roblox datatype entries covered by `unused_return_value` have been trimmed from `must_use`.
+
+`restricted_security` stays at Roblox's `"game"` default; plugin repos can set `restricted_security = { options = { context = "plugin" } }` under `lute.lint.ruleconfigs` in `.config.luau`.
+
 ## v0.9.0
 
 > [!WARNING]
