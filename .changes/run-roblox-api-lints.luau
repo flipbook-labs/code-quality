@@ -2,7 +2,7 @@ return {
 	bump = "minor",
 	category = "Features",
 	kind = "rules",
-	flags = { "breaking" },
+	flags = { "Breaking" },
 	summary = "Run Roblox's engine API lint rules (`Roblox/roblox-api-lints`) from `CodeQuality.lint` and replace overlapping rules.",
 	body = [[
 `CodeQuality.lint` now runs `Roblox/roblox-api-lints`'s default `rules` alongside CodeQuality's own rules, while keeping Roblox's `optional_rules` off by default. `CodeQuality.ROBLOX_RULES_PATH` and `CodeQuality.ROBLOX_OPTIONAL_RULES_PATH` are exported, and `CodeQuality.lint`'s `rules` option now accepts a list of rule paths.

@@ -7,6 +7,8 @@ local rulesPath = require("./rulesPath")
 
 local PACKAGE_NAME = "roblox-api-lints"
 local PACKAGE_PREFIX = `{PACKAGE_NAME}@`
+local PINNED_REV = "456484168ad03415ea335c1f5e3ed11c358488da"
+local PINNED_DIR = `{PACKAGE_PREFIX}{PINNED_REV}`
 local STORE_PREFIX = "@pkg/"
 
 type LockPackage = {
@@ -53,13 +55,17 @@ local function findInLockfile(dir: path.Path): path.Path?
 
 	local packageKey: string? = nil
 	for _, entry in packages do
-		if entry.name == "code-quality" and entry.dependencies then
+		if (entry.name == "code-quality" or entry.name == "CodeQuality") and entry.dependencies then
 			local depKey = entry.dependencies[PACKAGE_NAME]
 			if depKey then
 				packageKey = depKey
 				break
 			end
 		end
+	end
+
+	if not packageKey and packages[PINNED_DIR] then
+		packageKey = PINNED_DIR
 	end
 
 	if not packageKey then
@@ -95,6 +101,11 @@ local function findInVendoredDir(dir: path.Path): path.Path?
 	local lpmDir = path.join(dir, ".lpm")
 	if not fs.exists(lpmDir) or fs.type(lpmDir) ~= "dir" then
 		return nil
+	end
+
+	local pinned = path.join(lpmDir, PINNED_DIR)
+	if hasRulesFolder(pinned) then
+		return pinned
 	end
 
 	local matches: { string } = {}
@@ -158,5 +169,6 @@ end
 return table.freeze({
 	rules = path.format(path.join(robloxRoot, "rules")),
 	optionalRules = path.format(path.join(robloxRoot, "optional_rules")),
+	pinnedRev = PINNED_REV,
 	findPackageRoot = findPackageRoot,
 })

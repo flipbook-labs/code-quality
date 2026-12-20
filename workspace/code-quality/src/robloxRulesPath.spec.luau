@@ -1,11 +1,23 @@
 local fs = require("@std/fs")
+local luau = require("@std/luau")
 local path = require("@std/path")
 local system = require("@std/system")
 local test = require("@std/test")
 
 local robloxRulesPath = require("./robloxRulesPath")
+local rulesPath = require("./rulesPath")
 
 local root = path.join(system.tmpdir(), `code-quality-roblox-rules-spec-{os.time()}-{math.random(1, 1e9)}`)
+
+type Manifest = {
+	package: {
+		dependencies: {
+			["roblox-api-lints"]: {
+				rev: string,
+			},
+		},
+	},
+}
 
 local function writeFile(relative: string, contents: string): path.Path
 	local file = path.join(root, relative)
@@ -28,6 +40,12 @@ test.suite("robloxRulesPath", function(suite)
 		assert.eq(fs.exists(path.join(robloxRulesPath.optionalRules, "wait_for_child_no_timeout", "init.luau")), true)
 	end)
 
+	suite:case("matches the revision pinned in pkg.luau", function(assert)
+		local manifestPath = path.join(path.dirname(path.dirname(rulesPath)), "pkg.luau")
+		local manifest = luau.loadModule(manifestPath) :: Manifest
+		assert.eq(robloxRulesPath.pinnedRev, manifest.package.dependencies["roblox-api-lints"].rev)
+	end)
+
 	suite:case("finds a vendored sibling inside .lpm without a lockfile", function(assert)
 		local consumer = path.join(root, "vendored-only")
 		writeFile("vendored-only/.lpm/code-quality@v0.10.0/init.luau", "return {}\n")
@@ -39,6 +57,18 @@ test.suite("robloxRulesPath", function(suite)
 			path.format(found :: path.Path),
 			path.format(path.resolve(path.join(consumer, ".lpm", "roblox-api-lints@abc123")))
 		)
+	end)
+
+	suite:case("prefers the pinned revision over an older vendored folder without a lockfile", function(assert)
+		local consumer = path.join(root, "vendored-multiple")
+		local pinnedFolder = `roblox-api-lints@{robloxRulesPath.pinnedRev}`
+		writeFile("vendored-multiple/.lpm/code-quality@v0.10.0/init.luau", "return {}\n")
+		writeFile("vendored-multiple/.lpm/roblox-api-lints@0000000/rules/deprecated_api/init.luau", "return {}\n")
+		writeFile(`vendored-multiple/.lpm/{pinnedFolder}/rules/deprecated_api/init.luau`, "return {}\n")
+
+		local found = robloxRulesPath.findPackageRoot({ path.join(consumer, ".lpm", "code-quality@v0.10.0") })
+		assert.neq(found, nil)
+		assert.eq(path.format(found :: path.Path), path.format(path.resolve(path.join(consumer, ".lpm", pinnedFolder))))
 	end)
 
 	suite:case("prefers the version pinned by pkg.lock.luau when multiple vendored folders exist", function(assert)
