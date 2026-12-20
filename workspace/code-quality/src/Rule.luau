@@ -6,7 +6,6 @@ export type Rule =
 	| "bad_string_escape"
 	| "comment_line_length"
 	| "compare_nan"
-	| "deprecated"
 	| "empty_loop"
 	| "explicit_instantiation"
 	| "function_type_param_names"
@@ -30,9 +29,6 @@ export type Rule =
 	| "prefer_generic_iteration"
 	| "redundant_path_conversion"
 	| "restricted_module_paths"
-	| "roblox_incorrect_color3_new_bounds"
-	| "roblox_manual_fromscale_or_fromoffset"
-	| "roblox_suspicious_udim2_new"
 	| "shadowing"
 	| "string_method_call"
 	| "string_union_enum"
@@ -46,7 +42,6 @@ local Rule = table.freeze({
 	BadStringEscape = "bad_string_escape" :: "bad_string_escape",
 	CommentLineLength = "comment_line_length" :: "comment_line_length",
 	CompareNan = "compare_nan" :: "compare_nan",
-	Deprecated = "deprecated" :: "deprecated",
 	EmptyLoop = "empty_loop" :: "empty_loop",
 	ExplicitInstantiation = "explicit_instantiation" :: "explicit_instantiation",
 	FunctionTypeParamNames = "function_type_param_names" :: "function_type_param_names",
@@ -70,9 +65,6 @@ local Rule = table.freeze({
 	PreferGenericIteration = "prefer_generic_iteration" :: "prefer_generic_iteration",
 	RedundantPathConversion = "redundant_path_conversion" :: "redundant_path_conversion",
 	RestrictedModulePaths = "restricted_module_paths" :: "restricted_module_paths",
-	RobloxIncorrectColor3NewBounds = "roblox_incorrect_color3_new_bounds" :: "roblox_incorrect_color3_new_bounds",
-	RobloxManualFromscaleOrFromoffset = "roblox_manual_fromscale_or_fromoffset" :: "roblox_manual_fromscale_or_fromoffset",
-	RobloxSuspiciousUdim2New = "roblox_suspicious_udim2_new" :: "roblox_suspicious_udim2_new",
 	Shadowing = "shadowing" :: "shadowing",
 	StringMethodCall = "string_method_call" :: "string_method_call",
 	StringUnionEnum = "string_union_enum" :: "string_union_enum",

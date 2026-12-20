@@ -5,6 +5,7 @@ local process = require("@std/process")
 local system = require("@std/system")
 local test = require("@std/test")
 
+local robloxRulesPath = require("./robloxRulesPath")
 local rulesPath = require("./rulesPath")
 
 --[[
@@ -29,6 +30,8 @@ test.suite("public API", function(suite)
 				.. "print(CodeQuality.RULES_PATH)\n"
 				.. "print(CodeQuality.LINT_RULES_PATH)\n"
 				.. "print(CodeQuality.STYLE_RULES_PATH)\n"
+				.. "print(CodeQuality.ROBLOX_RULES_PATH)\n"
+				.. "print(CodeQuality.ROBLOX_OPTIONAL_RULES_PATH)\n"
 				.. "print(CodeQuality.MODS_PATH)\n"
 		)
 
@@ -44,6 +47,8 @@ test.suite("public API", function(suite)
 		assert.eq(lines[1], rulesPath)
 		assert.eq(lines[2], path.format(path.join(rulesPath, "lints")))
 		assert.eq(lines[3], path.format(path.join(rulesPath, "style")))
-		assert.eq(lines[4], path.format(path.join(path.dirname(rulesPath), "mods")))
+		assert.eq(lines[4], robloxRulesPath.rules)
+		assert.eq(lines[5], robloxRulesPath.optionalRules)
+		assert.eq(lines[6], path.format(path.join(path.dirname(rulesPath), "mods")))
 	end)
 end)

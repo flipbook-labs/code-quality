@@ -1,140 +1,26 @@
 --[[
-	The standard library entries the `deprecated` and `must_use` rules check.
+	The standard library entries the `must_use` rule checks.
 
 	Selene reads these from its `default_std` definitions, which cover every field,
-	function, and method in the standard library. The lists here copy the global
-	functions from Selene 0.31.0's `lua51.yml`, `luau.yml`, and `roblox_base.yml`,
-	which its `roblox` standard library builds on. Deprecated Roblox engine APIs,
-	such as `workspace:FindPartOnRay`, come from robloxApi.luau instead, which is
-	generated from Roblox's API dump.
+	function, and method in the standard library. The list here keeps the Luau
+	standard library functions (plus the few Roblox globals not checked as
+	datatypes: `DebuggerManager`, `Enum.GetEnums`, and `UserSettings`) from Selene
+	0.31.0's `lua51.yml`, `luau.yml`, and `roblox_base.yml`. Roblox datatype
+	constructors and static functions (such as `Vector3.new`, `CFrame.lookAt`, and
+	`Instance.new`) are covered by `roblox-api-lints`'s `unused_return_value` rule
+	instead, so they aren't listed here.
 
 	Methods on values, such as `signal:connect(...)`, aren't listed. A rule that
 	reads syntax can't tell what type a value has, so it can't tell which
 	`connect` a call refers to.
 ]]
 
-export type Deprecation = {
-	-- The dotted path to the function or field, as in `table.getn`.
-	path: string,
-	message: string,
-	-- Selene's replacement template, where `%1` stands for the first argument.
-	replace: string?,
-}
-
-export type DeprecatedParameter = {
-	path: string,
-	-- The 1-based position of the parameter.
-	index: number,
-	message: string,
-}
-
-local DEPRECATIONS: { Deprecation } = {
-	{
-		path = "table.foreach",
-		message = "use a for loop instead.",
-	},
-	{
-		path = "table.foreachi",
-		message = "use a for loop instead.",
-	},
-	{
-		path = "table.getn",
-		message = "`table.getn` has been superseded by #.",
-		replace = "#%1",
-	},
-}
-
-local DEPRECATED_PARAMETERS: { DeprecatedParameter } = table.freeze({
-	{
-		path = "Instance.new",
-		index = 2,
-		message = "set the instance's parent separately",
-	},
-})
-
 -- Functions whose return value is the point of the call, so a statement that
 -- discards it is probably a mistake.
 local MUST_USE: { string } = table.freeze({
-	"Axes.new",
-	"BrickColor.Black",
-	"BrickColor.Blue",
-	"BrickColor.DarkGray",
-	"BrickColor.Gray",
-	"BrickColor.Green",
-	"BrickColor.Red",
-	"BrickColor.White",
-	"BrickColor.Yellow",
-	"BrickColor.new",
-	"BrickColor.palette",
-	"BrickColor.random",
-	"CFrame.Angles",
-	"CFrame.fromAxisAngle",
-	"CFrame.fromEulerAngles",
-	"CFrame.fromEulerAnglesXYZ",
-	"CFrame.fromEulerAnglesYXZ",
-	"CFrame.fromMatrix",
-	"CFrame.fromOrientation",
-	"CFrame.fromRotationBetweenVectors",
-	"CFrame.lookAlong",
-	"CFrame.lookAt",
-	"CFrame.new",
-	"CatalogSearchParams.new",
-	"Color3.fromHSV",
-	"Color3.fromHex",
-	"Color3.fromRGB",
-	"Color3.new",
-	"Color3.toHSV",
-	"ColorSequence.new",
-	"ColorSequenceKeypoint.new",
-	"Content.fromObject",
-	"Content.fromUri",
-	"DateTime.fromIsoDate",
-	"DateTime.fromLocalTime",
-	"DateTime.fromUniversalTime",
-	"DateTime.fromUnixTimestamp",
-	"DateTime.fromUnixTimestampMillis",
-	"DateTime.now",
 	"DebuggerManager",
-	"DockWidgetPluginGuiInfo.new",
 	"Enum.GetEnums",
-	"Faces.new",
-	"FloatCurveKey.new",
-	"Font.fromEnum",
-	"Font.fromId",
-	"Font.fromName",
-	"Font.new",
-	"Instance.fromExisting",
-	"Instance.new",
-	"NumberRange.new",
-	"NumberSequence.new",
-	"NumberSequenceKeypoint.new",
-	"OverlapParams.new",
-	"Path2DControlPoint.new",
-	"PathWaypoint.new",
-	"PhysicalProperties.new",
-	"Random.new",
-	"Ray.new",
-	"RaycastParams.new",
-	"Rect.new",
-	"Region3.new",
-	"Region3int16.new",
-	"RotationCurveKey.new",
-	"SharedTable.clone",
-	"SharedTable.cloneAndFreeze",
-	"SharedTable.isFrozen",
-	"SharedTable.new",
-	"SharedTable.size",
-	"TweenInfo.new",
-	"UDim.new",
-	"UDim2.fromOffset",
-	"UDim2.fromScale",
-	"UDim2.new",
 	"UserSettings",
-	"Vector2.new",
-	"Vector2int16.new",
-	"Vector3.FromAxis",
-	"Vector3.FromNormalId",
-	"Vector3.new",
 	"bit32.arshift",
 	"bit32.band",
 	"bit32.bnot",
@@ -277,24 +163,6 @@ local MUST_USE: { string } = table.freeze({
 })
 
 local standardLibrary = {}
-
-function standardLibrary.getDeprecation(path: string): Deprecation?
-	for _, entry in DEPRECATIONS do
-		if entry.path == path then
-			return entry
-		end
-	end
-	return nil
-end
-
-function standardLibrary.getDeprecatedParameter(path: string, index: number): string?
-	for _, parameter in DEPRECATED_PARAMETERS do
-		if parameter.path == path and parameter.index == index then
-			return parameter.message
-		end
-	end
-	return nil
-end
 
 function standardLibrary.isMustUse(path: string): boolean
 	return table.find(MUST_USE, path) ~= nil

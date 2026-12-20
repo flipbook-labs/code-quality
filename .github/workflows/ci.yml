@@ -43,6 +43,9 @@ jobs:
         with:
           version: v1.2.0
 
+      - name: Install dependencies
+        run: lute pkg install --vendor
+
       - name: Test
         run: lute test
 
@@ -55,6 +58,9 @@ jobs:
       - uses: CompeyDev/setup-rokit@1d9390883f7ebce19d48f5b8d006e11d387c92ab # v0.2.1
         with:
           version: v1.2.0
+
+      - name: Install dependencies
+        run: lute pkg install --vendor
 
       - name: Lint
         run: lute run lint

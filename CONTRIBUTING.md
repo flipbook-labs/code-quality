@@ -1,10 +1,11 @@
 # Contributing
 
-Install the toolchain with [Rokit](https://github.com/rojo-rbx/rokit), then fetch the Lute typedefs:
+Install the toolchain with [Rokit](https://github.com/rojo-rbx/rokit), fetch the Lute typedefs, and install package dependencies:
 
 ```sh
 rokit install
 lute setup
+lute pkg install --vendor
 ```
 
 The repository is a Lute package workspace. The root `pkg.luau` has no name or version, which makes it a virtual package, and lists each package under `workspace/` as a member. The CodeQuality package is the `workspace/code-quality` member, and the paths below are relative to that folder. The Lute scripts in `.lute/` stay at the root and work across every member.
@@ -20,8 +21,6 @@ lute test
 `lute run lint` checks formatting with StyLua, lints with Selene, and runs these rules over the package's own source. `lute run analyze` type-checks the source with luau-lsp in strict mode.
 
 Every pull request adds a change entry in `.changes/`, which [Changewrite](https://github.com/flipbook-labs/changewrite) turns into the changelog and the next version. [`.changes/README.md`](.changes/README.md) explains the format.
-
-A daily workflow reruns `lute run generate-roblox-api` and opens a PR when a new Studio build changes the Roblox APIs that `deprecated` flags. Run the script by hand to refresh `src/generated/robloxApiData.luau` sooner.
 
 Each rule lives in `src/rules/lints` or `src/rules/style` with a spec beside it that runs the rule over snippets of source. `lute lint --rules` loads every file in the folder it's given, including the files in its subfolders, and skips the ones that don't return a rule, so the specs ship with the rules and load in any repo that runs them. Keep their requires relative, since a repo alias like `@repo` won't resolve there. Shared helpers go in `src/lib`.
 
