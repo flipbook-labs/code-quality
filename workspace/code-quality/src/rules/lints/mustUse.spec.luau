@@ -23,8 +23,9 @@ test.suite("must_use", function(suite)
 		assert.eq(#lintSource(rule, source), 3)
 	end)
 
-	suite:case("flags a Roblox constructor whose result is discarded", function(assert)
-		assert.eq(#lintSource(rule, "Vector3.new(1, 2, 3)"), 1)
+	suite:case("leaves Roblox datatype constructors to roblox-api-lints's unused_return_value", function(assert)
+		assert.eq(#lintSource(rule, "Vector3.new(1, 2, 3)"), 0)
+		assert.eq(#lintSource(rule, 'Instance.new("Part")'), 0)
 	end)
 
 	suite:case("flags a call with type arguments", function(assert)

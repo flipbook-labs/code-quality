@@ -2,6 +2,7 @@
 sourcemap*.json
 globalTypes.d.luau
 *.lock.luau
+/.lpm/
 
 # Other
 /*.log

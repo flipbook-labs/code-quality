@@ -37,12 +37,13 @@ CodeQuality.lint({ "src", ".lute" })
 
 ## Rules
 
-The rules come in two folders:
+CodeQuality runs three sets of rules:
 
 - `src/rules/lints` catches likely bugs, as a replacement for [Selene](https://github.com/Kampfkarren/selene). Each rule is named after the Selene lint it ports and matches its behavior, except for the cases in [Differences from Selene](#differences-from-selene).
 - `src/rules/style` enforces the house style.
+- [Roblox/roblox-api-lints](https://github.com/Roblox/roblox-api-lints) checks Luau against a snapshot of the Roblox engine API (classes, members, enums, datatypes, deprecations, and security contexts). Its default `rules` folder runs alongside CodeQuality's rules, while its `optional_rules` folder stays off by default.
 
-`CodeQuality.lint` runs both folders by default. Its `rules` option takes a folder instead: `CodeQuality.LINT_RULES_PATH` for only the Selene replacement, or `CodeQuality.STYLE_RULES_PATH` for only the style rules. Set `blocking = false` to print findings as warnings instead of erroring:
+`CodeQuality.lint` runs CodeQuality's rules and Roblox's default engine API rules together in one call. Its `rules` option takes a single rule path or a list of paths instead: `CodeQuality.RULES_PATH` for only CodeQuality's rules, `CodeQuality.LINT_RULES_PATH` for only the Selene replacement, `CodeQuality.STYLE_RULES_PATH` for only the style rules, or `CodeQuality.ROBLOX_RULES_PATH` for only Roblox's default rules. Set `blocking = false` to print findings as warnings instead of erroring:
 
 ```luau
 -- Only the Selene replacement, with findings printed as warnings.
@@ -51,32 +52,28 @@ CodeQuality.lint({ "src" }, { rules = CodeQuality.LINT_RULES_PATH, blocking = fa
 
 `CodeQuality.lint` also errors when `lute lint` itself fails, such as when a rule throws. Lute's built-in rules run alongside these.
 
-To call `lute lint` yourself, pass one folder to `--rules`.
+To call `lute lint` yourself, pass one folder to `--rules` (or list multiple folders under `lute.lint.rulepaths` in `.config.luau`).
 
 ### Lints
 
-| Rule                                    | What it flags                                                                                                                                                                                                                                                                           |
-| --------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bad_string_escape`                     | An escape that doesn't exist, like `"\q"`, or a quote escaped where it doesn't need to be                                                                                                                                                                                               |
-| `compare_nan`                           | `x == 0/0`, which is always false; use `x ~= x`                                                                                                                                                                                                                                         |
-| `deprecated`                            | Deprecated standard library functions and fields, such as `table.getn`; deprecated Roblox APIs on `game`, `plugin`, `script`, `workspace`, and `Enum`, such as `workspace:FindPartOnRay` and `Enum.Axis.Left`; and deprecated parameters, such as the second argument to `Instance.new` |
-| `empty_loop`                            | A loop with an empty body                                                                                                                                                                                                                                                               |
-| `global_usage`                          | Any use of `_G` that isn't a local                                                                                                                                                                                                                                                      |
-| `high_cyclomatic_complexity`            | A function with more branches, loops, `and`s, and `or`s than `maximum_complexity` allows                                                                                                                                                                                                |
-| `if_same_then_else`                     | An `if` branch whose block repeats an earlier branch of the same `if`                                                                                                                                                                                                                   |
-| `ifs_same_cond`                         | An `elseif` whose condition repeats an earlier condition of the same `if`                                                                                                                                                                                                               |
-| `manual_table_clone`                    | A loop that copies a fresh table's entries one by one, where `table.clone` does the same                                                                                                                                                                                                |
-| `mixed_table`                           | A table constructor with both positional and keyed entries                                                                                                                                                                                                                              |
-| `multiple_statements`                   | More than one statement on a line                                                                                                                                                                                                                                                       |
-| `must_use`                              | A standard library call whose return value is discarded, as in a `math.max(x, y)` statement                                                                                                                                                                                             |
-| `restricted_module_paths`               | A module path listed in the `restricted_paths` option                                                                                                                                                                                                                                   |
-| `roblox_incorrect_color3_new_bounds`    | `Color3.new` with a number outside 0 to 1, as in `Color3.new(255, 0, 0)`; use `Color3.fromRGB`                                                                                                                                                                                          |
-| `roblox_manual_fromscale_or_fromoffset` | A `UDim2.new` that sets only scale or only offset, which `UDim2.fromScale` or `UDim2.fromOffset` says more plainly                                                                                                                                                                      |
-| `roblox_suspicious_udim2_new`           | A `UDim2.new` call with one to three arguments, when it takes four                                                                                                                                                                                                                      |
-| `shadowing`                             | A local that redeclares a name already in scope                                                                                                                                                                                                                                         |
-| `suspicious_reverse_loop`               | `for i = #t, 1 do`, which needs a step of `-1` to count down                                                                                                                                                                                                                            |
-| `unbalanced_assignments`                | An assignment with more values than names, or fewer values without a trailing call                                                                                                                                                                                                      |
-| `unscoped_variables`                    | An assignment to a name no local declares, which makes a global                                                                                                                                                                                                                         |
+| Rule                         | What it flags                                                                                             |
+| ---------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `bad_string_escape`          | An escape that doesn't exist, like `"\q"`, or a quote escaped where it doesn't need to be                 |
+| `compare_nan`                | `x == 0/0`, which is always false; use `x ~= x`                                                           |
+| `empty_loop`                 | A loop with an empty body                                                                                 |
+| `global_usage`               | Any use of `_G` that isn't a local                                                                        |
+| `high_cyclomatic_complexity` | A function with more branches, loops, `and`s, and `or`s than `maximum_complexity` allows                  |
+| `if_same_then_else`          | An `if` branch whose block repeats an earlier branch of the same `if`                                     |
+| `ifs_same_cond`              | An `elseif` whose condition repeats an earlier condition of the same `if`                                 |
+| `manual_table_clone`         | A loop that copies a fresh table's entries one by one, where `table.clone` does the same                  |
+| `mixed_table`                | A table constructor with both positional and keyed entries                                                |
+| `multiple_statements`        | More than one statement on a line                                                                         |
+| `must_use`                   | A Luau standard library call whose return value is discarded, as in a `math.max(x, y)` statement          |
+| `restricted_module_paths`    | A module path listed in the `restricted_paths` option                                                     |
+| `shadowing`                  | A local that redeclares a name already in scope                                                           |
+| `suspicious_reverse_loop`    | `for i = #t, 1 do`, which needs a step of `-1` to count down                                              |
+| `unbalanced_assignments`     | An assignment with more values than names, or fewer values without a trailing call                        |
+| `unscoped_variables`         | An assignment to a name no local declares, which makes a global                                           |
 
 Set a rule's options under `lute.lint.ruleconfigs` in `.config.luau`:
 
@@ -97,11 +94,76 @@ Options for the lints that take them:
 - `empty_loop` takes `comments_count`. When it's `true`, a loop whose body is only a comment isn't flagged.
 - `multiple_statements` takes `one_line_if`: `"break-return-only"` (the default) allows `if x then return end` on one line, `"allow"` allows any one-line `if` with a single statement, and `"deny"` allows none.
 - `high_cyclomatic_complexity` takes `maximum_complexity`, which defaults to `40`.
-- `deprecated` takes `allow`, a list of dotted paths to leave alone, such as `table.getn` or `table.*`. A path also allows everything under it. Write a method call with a dot, as in `workspace.FindPartOnRay`.
 - `shadowing` and `unscoped_variables` take `ignore_pattern`, which defaults to `"^_"`. `global_usage` also takes `ignore_pattern`, but it has no default, so every use of `_G` is flagged until a pattern is set. A pattern such as `"^_.*_$"` allows a field like `_G._foo_`.
 - `restricted_module_paths` takes `restricted_paths`, a map from a dotted path such as `"OldLibrary.Utils.deprecatedFunction"` to the message to show for it. It flags nothing until that map is set.
 
-The Roblox APIs that `deprecated` knows about come from Roblox's API dump for the current Studio build, with messages from Roblox's creator docs.
+### Roblox engine API
+
+These rules come from [Roblox/roblox-api-lints](https://github.com/Roblox/roblox-api-lints) and run by default through `CodeQuality.lint`:
+
+| Rule                                | Severity        | What it flags                                                                                                        |
+| ----------------------------------- | --------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `assign_to_datatype`                | error           | Assignment to a constant or function of a Roblox datatype, such as `Vector3.zero`                                    |
+| `assign_to_library_property`        | error           | Assignment to a property of a Luau library, such as `math.pi`                                                        |
+| `assign_to_readonly`                | error           | Assignment to a `ReadOnly` engine property                                                                           |
+| `changed_event_single_property`     | info            | A `Changed` callback that only acts on one property by name                                                          |
+| `color3_new_out_of_range`           | warning         | `Color3.new` called with a number literal outside 0 to 1                                                             |
+| `comparison_type_mismatch`          | error           | An engine property compared with a literal of another type                                                           |
+| `connect_in_loop`                   | warning, info   | An engine event connected on every iteration of a loop with the connection discarded                                 |
+| `deprecated_api`                    | warning         | Deprecated classes, members, enum items, and global or library functions such as `wait`, `spawn`, `delay`, `table.getn` |
+| `dot_method_call`                   | error           | An engine method called with `.` instead of `:`                                                                      |
+| `enum_from_argument`                | error, warning  | Invalid argument to `Enum.X:FromName` or `Enum.X:FromValue`                                                          |
+| `instance_new_parent_argument`      | info            | `Instance.new` called with a parent as its second argument                                                           |
+| `invalid_class_name`                | error           | A class name string that doesn't name a real class of the right kind                                                 |
+| `literal_argument_type`             | error, warning  | A literal passed to a method parameter that cannot take that type                                                    |
+| `not_scriptable_member`             | error           | Use of a member tagged `NotScriptable`                                                                               |
+| `prefer_canonical_case`             | info, error     | An engine member written with a lowercase first letter                                                               |
+| `prefer_enum_item`                  | info            | An enum item written as a string where the engine takes the enum                                                     |
+| `prefer_udim2_from_scale_or_offset` | info            | `UDim2.new` where the scale pair or the offset pair is literal `0`                                                   |
+| `property_type_mismatch`            | error, warning  | A literal of the wrong type assigned to an engine property                                                           |
+| `restricted_security`               | error           | A member the script's security context cannot access (defaults to `"game"`)                                          |
+| `service_via_dot`                   | info            | A service read as a child of `game` instead of through `game:GetService`                                             |
+| `suspicious_udim2_new`              | warning         | `UDim2.new` called with one, two, or three arguments                                                                 |
+| `unknown_datatype_member`           | error           | An unknown static on a Roblox datatype or library, such as `Vector3.foo` or `math.foo`                               |
+| `unknown_enum`                      | error           | An unknown `Enum.Foo` or `Enum.Foo.Bar`                                                                              |
+| `unknown_member`                    | error, warning  | An unknown member accessed on an engine class                                                                        |
+| `unsafe_in_parallel`                | error           | A member used in a parallel phase that its thread safety does not allow                                              |
+| `unused_return_value`               | warning         | A Roblox datatype constructor or function call whose return value is discarded, as in `Vector3.new(1, 2, 3)`         |
+| `wrong_argument_count`              | error, warning  | An engine method called with more or fewer arguments than its signature allows                                       |
+| `yield_in_unyieldable`              | error, warning  | A yielding call inside a callback where the engine forbids yielding                                                  |
+
+Configure Roblox's rules under `lute.lint.ruleconfigs` in `.config.luau`:
+
+```luau
+return {
+	lute = {
+		lint = {
+			ruleconfigs = {
+				-- Allow PluginSecurity APIs in a Studio plugin repo (defaults to "game"; "commandbar" is also supported).
+				restricted_security = { options = { context = "plugin" } },
+				-- Skip specific files for one rule while checking the rest of the repo.
+				deprecated_api = { ignores = { "legacy/**", "**/compat.luau" } },
+				-- Turn a rule off completely.
+				service_via_dot = { off = true },
+			},
+		},
+	},
+}
+```
+
+Roblox's optional rules (`wait_for_child_no_timeout`, `services_at_top`, and `no_custom_color`) stay off by default. To opt into one, pass its folder alongside the default rule sets in `CodeQuality.lint` using `CodeQuality.ROBLOX_OPTIONAL_RULES_PATH`, or add its folder under `lute.lint.rulepaths` in `.config.luau`:
+
+```luau
+local path = require("@std/path")
+
+CodeQuality.lint({ "src" }, {
+	rules = {
+		CodeQuality.RULES_PATH,
+		CodeQuality.ROBLOX_RULES_PATH,
+		path.format(path.join(CodeQuality.ROBLOX_OPTIONAL_RULES_PATH, "wait_for_child_no_timeout")),
+	},
+})
+```
 
 ### Differences from Selene
 
@@ -109,28 +171,25 @@ The lints follow Selene 0.31.0. This section lists every place they don't, so a 
 
 These apply to every rule:
 
-- Every rule reports at warning severity. Selene reports `compare_nan`, `if_same_then_else`, `ifs_same_cond`, `restricted_module_paths`, `roblox_incorrect_color3_new_bounds`, and `suspicious_reverse_loop` as errors. To match it, set `severity = "error"` in the rule's entry under `ruleconfigs`.
+- Every CodeQuality rule reports at warning severity. Selene reports `compare_nan`, `if_same_then_else`, `ifs_same_cond`, `restricted_module_paths`, and `suspicious_reverse_loop` as errors. To match it, set `severity = "error"` in the rule's entry under `ruleconfigs`.
 - `high_cyclomatic_complexity` is on by default. Selene ships it off, but Lute has no way to ship a rule off. Set `off = true` in its entry under `ruleconfigs` to turn it off.
 - `-- selene: allow(...)` comments are ignored. Use `-- lute-lint-ignore(<rule>)` on the line above the statement.
-- Options go in `.config.luau`, not `selene.toml`, and there is no `std` setting. The Roblox lints run in every project, where Selene runs them only when `std` includes `roblox`.
+- Options go in `.config.luau`, not `selene.toml`, and there is no `std` setting. The Roblox engine API rules run in every project, where Selene runs its Roblox lints only when `std` includes `roblox`.
 - `ignore_pattern` options take a Lua pattern, not a regular expression. The `"^_"` default behaves the same, but a pattern copied from `selene.toml` may not.
+- Selene's `deprecated`, `roblox_incorrect_color3_new_bounds`, `roblox_manual_fromscale_or_fromoffset`, and `roblox_suspicious_udim2_new` are covered by Roblox's `deprecated_api`, `instance_new_parent_argument`, `color3_new_out_of_range`, `prefer_udim2_from_scale_or_offset`, and `suspicious_udim2_new` rules.
 
 These apply to one rule or a group of them:
 
-| Rule                                                                                                         | Difference                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `bad_string_escape`                                                                                          | A malformed or out-of-range escape, like `"\x1"` or `"\u{110000}"`, is a Luau parse error, so the file fails to lint instead of getting this warning.                                                                                                                                                                                                                                                                                                                                  |
-| `deprecated`, `must_use`                                                                                     | The standard library lists are hand copies of Selene 0.31.0's `lua51`, `luau`, and `roblox_base` definitions, so they change only when someone updates them. Only globals read through `.` or `:`, like `table.getn`, are checked. Instance methods such as `signal:connect` need the receiver's type and aren't checked.                                                                                                                                                              |
-| `deprecated`                                                                                                 | Roblox APIs follow the API dump as of the last `lute run generate-roblox-api`, not the dump Selene's std was generated from. Messages come from Roblox's creator-docs reference rather than Selene's generic "this property is deprecated." Selene flags only an enum item's legacy names, like `Enum.Axis.Left`. This rule also flags items Roblox tags as deprecated, like `Enum.SortOrder.Custom`, and flags a deprecated enum, like `Enum.Status`, once rather than once per item. |
-| `must_use`                                                                                                   | A call on a local, like `math.max(x, y)` after `local math = {}`, isn't flagged. Selene flags it.                                                                                                                                                                                                                                                                                                                                                                                      |
-| `empty_loop`                                                                                                 | `comments_count` counts only a comment inside the loop's body. Selene counts one anywhere in the loop, so `while --[[ready?]] ready do end` passed there.                                                                                                                                                                                                                                                                                                                              |
-| `global_usage`                                                                                               | Only `_G` is flagged. Selene also flags `shared` under its Roblox std.                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| `if_same_then_else`, `ifs_same_cond`                                                                         | Two names spelled the same but bound differently, such as a local in one branch and a global in another, compare as different. Selene compares them as the same.                                                                                                                                                                                                                                                                                                                       |
-| `manual_table_clone`                                                                                         | The table being copied must be `pairs(t)`, `ipairs(t)`, `next, t`, or a plain `t`. Selene also flags a loop over any other call, as in `for k, v in string.gmatch(text, p) do`, and suggests a `table.clone` that would throw. A local named `pairs`, `ipairs`, or `next`, or a loop over a local set from a call, isn't flagged either.                                                                                                                                               |
-| `roblox_incorrect_color3_new_bounds`, `roblox_manual_fromscale_or_fromoffset`, `roblox_suspicious_udim2_new` | Only the globals `Color3` and `UDim2` match. Selene matches the name, so it also flags a local named `Color3`. Argument values are compared as 64-bit floats, not 32-bit, so a value like `1.00000001` that rounds to a bound in 32 bits can disagree.                                                                                                                                                                                                                                 |
-| `roblox_suspicious_udim2_new`                                                                                | A call whose last argument is an unparenthesized call or `...`, as in `UDim2.new(parts())`, isn't flagged, since that argument can supply the remaining values. Selene flags it.                                                                                                                                                                                                                                                                                                       |
-| `suspicious_reverse_loop`                                                                                    | A hexadecimal end value, as in `for i = #t, 0x10 do`, isn't flagged. Selene flags it.                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `unscoped_variables`                                                                                         | An assignment to a standard library global with fields, such as `string = ...`, is flagged. Selene skips it.                                                                                                                                                                                                                                                                                                                                                                           |
+| Rule                                  | Difference                                                                                                                                                                                                                                                                |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bad_string_escape`                   | A malformed or out-of-range escape, like `"\x1"` or `"\u{110000}"`, is a Luau parse error, so the file fails to lint instead of getting this warning.                                                                                                                     |
+| `must_use`                            | Covers Luau standard library functions (plus `DebuggerManager`, `Enum.GetEnums`, and `UserSettings`); Roblox datatype statics are checked by `unused_return_value` instead. A call on a local, like `math.max(x, y)` after `local math = {}`, isn't flagged. Selene flags it. |
+| `empty_loop`                          | `comments_count` counts only a comment inside the loop's body. Selene counts one anywhere in the loop, so `while --[[ready?]] ready do end` passed there.                                                                                                                 |
+| `global_usage`                        | Only `_G` is flagged. Selene also flags `shared` under its Roblox std.                                                                                                                                                                                                    |
+| `if_same_then_else`, `ifs_same_cond`  | Two names spelled the same but bound differently, such as a local in one branch and a global in another, compare as different. Selene compares them as the same.                                                                                                          |
+| `manual_table_clone`                  | The table being copied must be `pairs(t)`, `ipairs(t)`, `next, t`, or a plain `t`. Selene also flags a loop over any other call, as in `for k, v in string.gmatch(text, p) do`, and suggests a `table.clone` that would throw. A local named `pairs`, `ipairs`, or `next`, or a loop over a local set from a call, isn't flagged either. |
+| `suspicious_reverse_loop`             | A hexadecimal end value, as in `for i = #t, 0x10 do`, isn't flagged. Selene flags it.                                                                                                                                                                                     |
+| `unscoped_variables`                  | An assignment to a standard library global with fields, such as `string = ...`, is flagged. Selene skips it.                                                                                                                                                              |
 
 Some Selene behavior looks like a bug but is kept, so the same code gets the same result:
 
@@ -175,7 +234,7 @@ Casting a table to `{ unknown }` or `{ any }`, as React dependency arrays often 
 
 `comment_line_length` checks every line of `--` comments and `--[[ ]]` blocks, including doc comments, and never code or strings. It counts columns the way StyLua does: a tab is `indent_width` columns, which defaults to `4`, and a line exactly `column_width` wide passes. `column_width` defaults to `120`. Set both to match `stylua.toml` if it changes them. Every other character counts as one column, where StyLua counts bytes, so `é` is one column here. A line is only flagged when wrapping can fix it, so a single word too long for any line, such as a long URL, is left alone. A comment after a file's last statement isn't checked.
 
-A Lute script can name a rule with `CodeQuality.Rule`, such as `CodeQuality.Rule.NoAny` for `no_any`.
+A Lute script can name a CodeQuality rule with `CodeQuality.Rule`, such as `CodeQuality.Rule.NoAny` for `no_any`.
 
 `redundant_path_conversion` checks the paths passed to `@std/fs` and `@std/path` functions, matched through whatever local `require` binds them to. It flags `path.format` around any value, but `tostring` only around a value the source shows is a `Path`: an `@std/path` call that returns one, a local or parameter annotated `path.Path` (or a bare `Path` when the file declares `type Path = path.Path`), or a local set from such a call and never reassigned. A `tostring` around anything else, like `fs.exists(tostring(123))`, may be needed, so it's left alone. The `cwd` option of `process.run` only accepts a string, so it's left alone too.
 

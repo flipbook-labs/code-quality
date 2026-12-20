@@ -4,12 +4,13 @@ local path = require("@std/path")
 local process = require("@std/process")
 local system = require("@std/system")
 
+local robloxRulesPath = require("./robloxRulesPath")
 local rulesPath = require("./rulesPath")
 
 export type Options = {
-	-- A rule file, or a folder of rules, to run alongside Lute's own.
-	-- Defaults to every CodeQuality rule.
-	rules: string?,
+	-- A rule file, a folder of rules, or a list of them, to run alongside
+	-- Lute's own. Defaults to CodeQuality's rules and Roblox's engine API rules.
+	rules: (string | { string })?,
 	-- Whether findings fail the call. Defaults to true. A repo that doesn't
 	-- pass every rule yet can turn this off to print findings as warnings.
 	blocking: boolean?,
@@ -31,9 +32,15 @@ type LintReport = {
 }
 
 --[[
-	Lints `paths` with `lute lint` and the CodeQuality rules, and prints each
-	finding. With `blocking` on, any finding errors. With it off, this returns
-	how many findings there were.
+	Lints `paths` with `lute lint`, CodeQuality's rules, and Roblox's engine API
+	rules, and prints each finding. With `blocking` on, any finding errors. With
+	it off, this returns how many findings there were.
+
+	`lute lint` only keeps the last `--rules` flag it's given, so each rule path
+	runs in its own pass, with `--no-default-lints` after the first so Lute's
+	built-in rules run once. Findings are deduplicated across passes in case the
+	repo's `.config.luau` also lists `rulepaths` (which `lute lint` loads on
+	every pass).
 
 	`lute lint` exits cleanly even when a rule throws or a file can't be
 	parsed. It only prints an error and moves on. So the findings go to a JSON
@@ -46,23 +53,25 @@ type LintReport = {
 ]]
 local callCount = 0
 
-local function lint(paths: { string }, options: Options?): number
-	local rules = if options and options.rules then options.rules else rulesPath
-	local blocking = if options and options.blocking ~= nil then options.blocking else true
-
+local function runPass(paths: { string }, rulePath: string?, includeDefaults: boolean): LintReport
 	callCount += 1
 	local reportName = `code-quality-lint-{process.pid()}-{callCount}.json`
-	local reportPath = path.format(path.join(system.tmpdir(), reportName))
+	local reportPath = path.join(system.tmpdir(), reportName)
 	local command = {
 		path.format(process.execPath()),
 		"lint",
 		"--sequential",
 		"--json",
 		"--output",
-		reportPath,
-		"--rules",
-		rules,
+		path.format(reportPath),
 	}
+	if not includeDefaults then
+		table.insert(command, "--no-default-lints")
+	end
+	if rulePath then
+		table.insert(command, "--rules")
+		table.insert(command, rulePath)
+	end
 	table.move(paths, 1, #paths, #command + 1, command)
 
 	local result = process.run(command)
@@ -71,18 +80,53 @@ local function lint(paths: { string }, options: Options?): number
 		if fs.exists(reportPath) then
 			fs.remove(reportPath)
 		end
-		error(`lute lint failed:\n{output}`, 2)
+		error(`lute lint failed:\n{output}`, 3)
 	end
 
 	local report = json.deserialize(fs.readFileToString(reportPath)) :: LintReport
 	fs.remove(reportPath)
+	return report
+end
+
+local function lint(paths: { string }, options: Options?): number
+	local rulePaths: { string }
+	if options and options.rules then
+		if typeof(options.rules) == "string" then
+			rulePaths = { options.rules }
+		else
+			rulePaths = options.rules
+		end
+	else
+		rulePaths = { rulesPath, robloxRulesPath.rules }
+	end
+	local blocking = if options and options.blocking ~= nil then options.blocking else true
+
+	local reports: { LintReport } = {}
+	if #rulePaths == 0 then
+		table.insert(reports, runPass(paths, nil, true))
+	else
+		for index, rulePath in rulePaths do
+			table.insert(reports, runPass(paths, rulePath, index == 1))
+		end
+	end
 
 	local findingCount = 0
-	for _, file in report.items do
-		for _, finding in file.items do
-			findingCount += 1
-			local start = finding.range.start
-			print(`{file.uri}:{start.line + 1}:{start.character + 1}: [{finding.code or "lint"}] {finding.message}`)
+	local seenCounts: { [string]: number } = {}
+	for _, report in reports do
+		local passCounts: { [string]: number } = {}
+		for _, file in report.items do
+			for _, finding in file.items do
+				local start = finding.range.start
+				local code = finding.code or "lint"
+				local key = `{file.uri}\0{start.line}\0{start.character}\0{code}\0{finding.message}`
+				local countInPass = (passCounts[key] or 0) + 1
+				passCounts[key] = countInPass
+				if countInPass > (seenCounts[key] or 0) then
+					seenCounts[key] = countInPass
+					findingCount += 1
+					print(`{file.uri}:{start.line + 1}:{start.character + 1}: [{code}] {finding.message}`)
+				end
+			end
 		end
 	end
 
