@@ -191,7 +191,7 @@ Some Selene behavior looks like a bug but is kept, so the same code gets the sam
 
 These Selene lints have no rule here:
 
-- `almost_swapped`, `constant_table_comparison`, `divide_by_zero`, `duplicate_keys`, `empty_loop`, `if_same_then_else`, `ifs_same_cond`, `suspicious_reverse_loop`, and `unused_variable` are built into Lute under the same names, as are `empty_if` (as `empty_if_block`) and `parenthese_conditions` (as `parenthesized_conditions`).
+- `almost_swapped`, `constant_table_comparison`, `divide_by_zero`, `duplicate_keys`, `empty_loop`, `ifs_same_cond`, `suspicious_reverse_loop`, and `unused_variable` are built into Lute under the same names, as are `empty_if` (as `empty_if_block`) and `parenthese_conditions` (as `parenthesized_conditions`). `if_same_then_else` is also built into Lute, off by default; enable it with `if_same_then_else = { off = false }` under `lute.lint.ruleconfigs` in `.config.luau`.
 - `undefined_variable`, `mismatched_arg_count`, `standard_library`, and `type_check_inside_call` are reported by `luau-lsp analyze` in strict mode.
 - `roblox_incorrect_roact_usage` needs Roblox class and property data from Selene's API dump. [#31](https://github.com/flipbook-labs/code-quality/issues/31) tracks porting it.
 
