@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
-local rule = require("../stringUnionEnum")
+local lintSource = require("@root/lib/lintSource")
+local rule = require("@root/rules/style/stringUnionEnum")
 
 test.suite("string_union_enum", function(suite)
 	suite:case("flags an exported union of three string literals", function(assert)

@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
-local rule = require("../restrictedModulePaths")
+local lintSource = require("@root/lib/lintSource")
+local rule = require("@root/rules/lints/restrictedModulePaths")
 
 local DEPRECATED = "OldLibrary.Utils.deprecatedFunction"
 

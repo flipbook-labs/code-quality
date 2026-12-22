@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
-local rule = require("../emptyLoop")
+local lintSource = require("@root/lib/lintSource")
+local rule = require("@root/rules/lints/emptyLoop")
 
 local COMMENTED_LOOPS = table.concat({
 	"for _ = 1, 10 do",

@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
-local rule = require("../ifSameThenElse")
+local lintSource = require("@root/lib/lintSource")
+local rule = require("@root/rules/lints/ifSameThenElse")
 
 test.suite("if_same_then_else", function(suite)
 	suite:case("flags an elseif block that repeats the if block", function(assert)

@@ -8,7 +8,7 @@ local process = require("@std/process")
 local system = require("@std/system")
 local test = require("@std/test")
 
-local rulesPath = require("../rulesPath")
+local rulesPath = require("@root/rulesPath")
 
 -- `rulePath` is relative to the package's rules folder, as in `style/noAny`.
 local function runLint(rulePath: string, source: string): string

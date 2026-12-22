@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
-local rule = require("../commentLineLength")
+local lintSource = require("@root/lib/lintSource")
+local rule = require("@root/rules/style/commentLineLength")
 
 -- Builds `prefix` followed by `words` five-letter words with a space between
 -- each, so each word after the first adds six columns.

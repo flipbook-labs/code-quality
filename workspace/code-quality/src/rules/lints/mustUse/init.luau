@@ -3,10 +3,10 @@ local query = require("@std/syntax/query")
 local syntax = require("@std/syntax")
 local utils = require("@std/syntax/utils")
 
-local getGlobalNamePath = require("../../lib/globalNamePath")
-local getReportLocation = require("../../lib/getReportLocation")
-local standardLibrary = require("../../lib/standardLibrary")
-local types = require("../../types")
+local getGlobalNamePath = require("@root/lib/globalNamePath")
+local getReportLocation = require("@root/lib/getReportLocation")
+local standardLibrary = require("@root/lib/standardLibrary")
+local types = require("@root/types")
 
 local NAME = "must_use"
 

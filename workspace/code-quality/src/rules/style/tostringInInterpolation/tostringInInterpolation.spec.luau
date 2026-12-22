@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
-local rule = require("../tostringInInterpolation")
+local lintSource = require("@root/lib/lintSource")
+local rule = require("@root/rules/style/tostringInInterpolation")
 
 test.suite("tostring_in_interpolation", function(suite)
 	suite:case("flags `tostring` around an interpolated value", function(assert)

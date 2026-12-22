@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
-local rule = require("../multipleStatements")
+local lintSource = require("@root/lib/lintSource")
+local rule = require("@root/rules/lints/multipleStatements")
 
 test.suite("multiple_statements", function(suite)
 	suite:case("flags statements sharing a line", function(assert)

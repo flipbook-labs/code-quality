@@ -3,8 +3,8 @@ local printer = require("@std/syntax/printer")
 local syntax = require("@std/syntax")
 local visitor = require("@std/syntax/visitor")
 
-local getReportLocation = require("../../lib/getReportLocation")
-local types = require("../../types")
+local getReportLocation = require("@root/lib/getReportLocation")
+local types = require("@root/types")
 
 --[==[
 	StyLua wraps code at its `column_width`, but it never rewraps a comment, so

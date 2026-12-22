@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
-local rule = require("../highCyclomaticComplexity")
+local lintSource = require("@root/lib/lintSource")
+local rule = require("@root/rules/lints/highCyclomaticComplexity")
 
 test.suite("high_cyclomatic_complexity", function(suite)
 	suite:case("counts a function with no branches as 1", function(assert)

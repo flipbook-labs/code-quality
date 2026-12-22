@@ -22,7 +22,7 @@ lute test
 
 Every pull request adds a change entry in `.changes/`, which [Changewrite](https://github.com/flipbook-labs/changewrite) turns into the changelog and the next version. [`.changes/README.md`](.changes/README.md) explains the format.
 
-Each rule lives in its own folder under `src/rules/lints/<ruleName>` or `src/rules/style/<ruleName>`, with the rule in `init.luau` and its spec beside it as `<ruleName>.spec.luau`. When `lute lint --rules` walks a folder and finds `init.luau`, it loads only `init.luau` and skips sibling files, so specs can live right next to their rules without breaking lint runs. `pkg.luau` also excludes `!**/*.spec.luau` so consumers do not vendor spec files. Keep rule requires relative, since a repo alias like `@repo` won't resolve when vendored. Shared helpers go in `src/lib`.
+Each rule lives in its own folder under `src/rules/lints/<ruleName>` or `src/rules/style/<ruleName>`, with the rule in `init.luau` and its spec beside it as `<ruleName>.spec.luau`. When `lute lint --rules` walks a folder and finds `init.luau`, it loads only `init.luau` and skips sibling files, so specs can live right next to their rules without breaking lint runs. `pkg.luau` also excludes `!**/*.spec.luau` so consumers do not vendor spec files. Import internal modules through `@root` (defined in `src/.config.luau`, which ships with the package) rather than repo-root aliases like `@repo`, which do not resolve when vendored. Shared helpers go in `src/lib`.
 
 ## Adding a rule
 

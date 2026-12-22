@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
-local rule = require("../noConstructorFunction")
+local lintSource = require("@root/lib/lintSource")
+local rule = require("@root/rules/style/noConstructorFunction")
 
 test.suite("no_constructor_function", function(suite)
 	suite:case("flags a local function that only returns a table", function(assert)

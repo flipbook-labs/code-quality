@@ -15,9 +15,9 @@ local transformTypes = require("@std/commands/transform/types")
 local trivia = require("@std/syntax/utils/trivia")
 local utils = require("@std/syntax/utils")
 
-local getStringMethodName = require("../lib/getStringMethodName")
-local isLiteral = require("../lib/isLiteral")
-local unwrapGroups = require("../lib/unwrapGroups")
+local getStringMethodName = require("@root/lib/getStringMethodName")
+local isLiteral = require("@root/lib/isLiteral")
+local unwrapGroups = require("@root/lib/unwrapGroups")
 
 -- Deletes a node along with the whitespace and comments around it.
 local DELETE: syntaxTypes.Replacement = {

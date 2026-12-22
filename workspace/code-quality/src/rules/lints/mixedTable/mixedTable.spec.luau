@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
-local rule = require("../mixedTable")
+local lintSource = require("@root/lib/lintSource")
+local rule = require("@root/rules/lints/mixedTable")
 
 test.suite("mixed_table", function(suite)
 	suite:case("flags positional then named entries", function(assert)

@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local migration = require("./removeNilDeclaration")
-local transformSource = require("../lib/transformSource")
+local transformSource = require("@root/lib/transformSource")
 
 test.suite("removeNilDeclaration code mod", function(suite)
 	suite:case("removes nil from a local", function(assert)

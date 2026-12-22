@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local migration = require("./removeUnusedIfBranch")
-local transformSource = require("../lib/transformSource")
+local transformSource = require("@root/lib/transformSource")
 
 local function simplify(source: string): string
 	return transformSource(migration, source)

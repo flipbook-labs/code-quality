@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
-local rule = require("../preferBlockComment")
+local lintSource = require("@root/lib/lintSource")
+local rule = require("@root/rules/style/preferBlockComment")
 
 local function fixFor(source: string, options: { [string]: unknown }?): string?
 	local violations = lintSource(rule, source, options)

@@ -3,9 +3,9 @@ local query = require("@std/syntax/query")
 local syntax = require("@std/syntax")
 local utils = require("@std/syntax/utils")
 
-local getReportLocation = require("../../lib/getReportLocation")
-local similarNodes = require("../../lib/similarNodes")
-local types = require("../../types")
+local getReportLocation = require("@root/lib/getReportLocation")
+local similarNodes = require("@root/lib/similarNodes")
+local types = require("@root/types")
 
 local NAME = "if_same_then_else"
 

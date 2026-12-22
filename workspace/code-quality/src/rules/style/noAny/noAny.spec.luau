@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
-local rule = require("../noAny")
+local lintSource = require("@root/lib/lintSource")
+local rule = require("@root/rules/style/noAny")
 
 test.suite("no_any", function(suite)
 	suite:case("flags `any` in an annotation", function(assert)

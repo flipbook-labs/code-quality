@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
-local rule = require("../compareNan")
+local lintSource = require("@root/lib/lintSource")
+local rule = require("@root/rules/lints/compareNan")
 
 test.suite("compare_nan", function(suite)
 	suite:case("flags a variable compared to 0/0", function(assert)

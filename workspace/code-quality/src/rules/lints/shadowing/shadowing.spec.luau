@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
-local rule = require("../shadowing")
+local lintSource = require("@root/lib/lintSource")
+local rule = require("@root/rules/lints/shadowing")
 
 -- Selene's own shadowing fixture. It shadows `x` twice and `foo` once, and the
 -- `_` loop variables are allowed by the default pattern.

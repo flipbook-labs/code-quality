@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local migration = require("./removeEmptyDo")
-local transformSource = require("../lib/transformSource")
+local transformSource = require("@root/lib/transformSource")
 
 test.suite("removeEmptyDo code mod", function(suite)
 	suite:case("removes an empty block", function(assert)

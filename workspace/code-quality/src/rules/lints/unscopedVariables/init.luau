@@ -1,10 +1,10 @@
 local path = require("@std/path")
 local syntax = require("@std/syntax")
 
-local getReportLocation = require("../../lib/getReportLocation")
-local ignorePattern = require("../../lib/ignorePattern")
-local scopeTracker = require("../../lib/scopeTracker")
-local types = require("../../types")
+local getReportLocation = require("@root/lib/getReportLocation")
+local ignorePattern = require("@root/lib/ignorePattern")
+local scopeTracker = require("@root/lib/scopeTracker")
+local types = require("@root/types")
 
 local NAME = "unscoped_variables"
 
