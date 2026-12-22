@@ -2,8 +2,8 @@ local path = require("@std/path")
 local syntax = require("@std/syntax")
 local visitorLib = require("@std/syntax/visitor")
 
-local getReportLocation = require("../../lib/getReportLocation")
-local types = require("../../types")
+local getReportLocation = require("@root/lib/getReportLocation")
+local types = require("@root/types")
 
 local NAME = "multiple_statements"
 

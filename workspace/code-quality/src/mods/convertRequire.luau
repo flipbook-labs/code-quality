@@ -66,7 +66,7 @@ local syntaxTypes = require("@std/syntax/types")
 local transformTypes = require("@std/commands/transform/types")
 local utils = require("@std/syntax/utils")
 
-local evaluator = require("../lib/evaluator")
+local evaluator = require("@root/lib/evaluator")
 
 type Options = {
 	sourcemap: string,

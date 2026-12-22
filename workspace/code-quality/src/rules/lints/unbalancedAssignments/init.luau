@@ -3,9 +3,9 @@ local query = require("@std/syntax/query")
 local syntax = require("@std/syntax")
 local utils = require("@std/syntax/utils")
 
-local getReportLocation = require("../../lib/getReportLocation")
-local types = require("../../types")
-local unwrapGroups = require("../../lib/unwrapGroups")
+local getReportLocation = require("@root/lib/getReportLocation")
+local types = require("@root/types")
+local unwrapGroups = require("@root/lib/unwrapGroups")
 
 local NAME = "unbalanced_assignments"
 

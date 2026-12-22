@@ -1,6 +1,6 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
+local lintSource = require("@root/lib/lintSource")
 local rule = require("../unscopedVariables")
 
 -- Selene's own unscoped_variables fixture. `bar` and `baz` are reported, and

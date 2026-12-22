@@ -1,6 +1,6 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
+local lintSource = require("@root/lib/lintSource")
 local rule = require("../highCyclomaticComplexity")
 
 test.suite("high_cyclomatic_complexity", function(suite)

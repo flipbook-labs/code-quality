@@ -5,6 +5,7 @@ return {
 		files = {
 			"/init.luau",
 			"/src/**",
+			"/src/.config.luau",
 			"!**/*.spec.luau",
 		},
 		dependencies = {

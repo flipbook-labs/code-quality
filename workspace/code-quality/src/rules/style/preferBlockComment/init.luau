@@ -2,8 +2,8 @@ local path = require("@std/path")
 local syntax = require("@std/syntax")
 local visitor = require("@std/syntax/visitor")
 
-local getReportLocation = require("../../lib/getReportLocation")
-local types = require("../../types")
+local getReportLocation = require("@root/lib/getReportLocation")
+local types = require("@root/types")
 
 --[=[
 	A comment made of `--` lines reads better as one `--[[ ]]` block once it

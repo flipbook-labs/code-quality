@@ -3,8 +3,8 @@ local query = require("@std/syntax/query")
 local syntax = require("@std/syntax")
 local utils = require("@std/syntax/utils")
 
-local getStringMethodName = require("../../lib/getStringMethodName")
-local types = require("../../types")
+local getStringMethodName = require("@root/lib/getStringMethodName")
+local types = require("@root/types")
 
 local NAME = "string_method_call"
 

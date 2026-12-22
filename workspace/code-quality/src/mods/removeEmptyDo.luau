@@ -18,7 +18,7 @@ local syntaxTypes = require("@std/syntax/types")
 local transformTypes = require("@std/commands/transform/types")
 local utils = require("@std/syntax/utils")
 
-local codemodEdits = require("../lib/codemodEdits")
+local codemodEdits = require("@root/lib/codemodEdits")
 
 local function isEmptyDo(statement: syntax.CstStat): boolean
 	local doStatement = utils.isStatDo(statement)

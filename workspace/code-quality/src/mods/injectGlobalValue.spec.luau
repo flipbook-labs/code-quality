@@ -2,7 +2,7 @@ local process = require("@std/process")
 local test = require("@std/test")
 
 local migration = require("./injectGlobalValue")
-local transformSource = require("../lib/transformSource")
+local transformSource = require("@root/lib/transformSource")
 
 local function inject(source: string, globals: string): string
 	return transformSource(migration, source, { globals = globals })

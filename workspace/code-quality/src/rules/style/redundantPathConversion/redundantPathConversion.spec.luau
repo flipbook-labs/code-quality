@@ -1,6 +1,6 @@
 local test = require("@std/test")
 
-local lintSource = require("../../../lib/lintSource")
+local lintSource = require("@root/lib/lintSource")
 local rule = require("../redundantPathConversion")
 
 local FS = 'local fs = require("@std/fs")\n'
