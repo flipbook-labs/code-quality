@@ -2,6 +2,25 @@
 
 All notable changes to this project will be documented in this file.
 
+## v0.11.0
+
+> [!WARNING]
+> Action required: this release has breaking changes. Each one under [Breaking changes](#breaking-changes) says what changed.
+
+Breaking 1 · Fixes 1
+
+### Breaking changes
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flipbook-labs/code-quality/main/.changes/assets/kind-rules-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/flipbook-labs/code-quality/main/.changes/assets/kind-rules-light.svg" /><img src="https://raw.githubusercontent.com/flipbook-labs/code-quality/main/.changes/assets/kind-rules-light.png" alt="Lint rules" height="18" align="texttop" /></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flipbook-labs/code-quality/main/.changes/assets/flag-breaking-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/flipbook-labs/code-quality/main/.changes/assets/flag-breaking-light.svg" /><img src="https://raw.githubusercontent.com/flipbook-labs/code-quality/main/.changes/assets/flag-breaking-light.png" alt="Breaking" height="18" align="texttop" /></picture> Drop `empty_loop`, `if_same_then_else`, `ifs_same_cond`, and `suspicious_reverse_loop`, which are now built into Lute. ([#69](https://github.com/flipbook-labs/code-quality/pull/69))
+
+Lute `1.0.1-nightly.20261219` ships `empty_loop`, `ifs_same_cond`, and `suspicious_reverse_loop` as built-in default rules, and bundles `if_same_then_else` off by default. CodeQuality removes its copies and their `CodeQuality.Rule` constants (`EmptyLoop`, `IfSameThenElse`, `IfsSameCond`, `SuspiciousReverseLoop`).
+
+Consumers should upgrade Lute alongside this release and set `if_same_then_else = { off = false }` under `lute.lint.ruleconfigs` in `.config.luau` to keep `if_same_then_else` enabled.
+
+### Fixes
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/flipbook-labs/code-quality/main/.changes/assets/kind-rules-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/flipbook-labs/code-quality/main/.changes/assets/kind-rules-light.svg" /><img src="https://raw.githubusercontent.com/flipbook-labs/code-quality/main/.changes/assets/kind-rules-light.png" alt="Lint rules" height="18" align="texttop" /></picture> Give each rule its own folder with `init.luau` and exclude specs from `pkg.luau` so `lute lint` loads cleanly on newer Lute releases. ([#68](https://github.com/flipbook-labs/code-quality/pull/68))
+
 ## v0.10.0
 
 > [!WARNING]
