@@ -6,13 +6,10 @@ export type Rule =
 	| "bad_string_escape"
 	| "comment_line_length"
 	| "compare_nan"
-	| "empty_loop"
 	| "explicit_instantiation"
 	| "function_type_param_names"
 	| "global_usage"
 	| "high_cyclomatic_complexity"
-	| "if_same_then_else"
-	| "ifs_same_cond"
 	| "inline_table"
 	| "manual_table_clone"
 	| "mixed_table"
@@ -32,7 +29,6 @@ export type Rule =
 	| "shadowing"
 	| "string_method_call"
 	| "string_union_enum"
-	| "suspicious_reverse_loop"
 	| "tostring_in_interpolation"
 	| "unbalanced_assignments"
 	| "unscoped_variables"
@@ -42,13 +38,10 @@ local Rule = table.freeze({
 	BadStringEscape = "bad_string_escape" :: "bad_string_escape",
 	CommentLineLength = "comment_line_length" :: "comment_line_length",
 	CompareNan = "compare_nan" :: "compare_nan",
-	EmptyLoop = "empty_loop" :: "empty_loop",
 	ExplicitInstantiation = "explicit_instantiation" :: "explicit_instantiation",
 	FunctionTypeParamNames = "function_type_param_names" :: "function_type_param_names",
 	GlobalUsage = "global_usage" :: "global_usage",
 	HighCyclomaticComplexity = "high_cyclomatic_complexity" :: "high_cyclomatic_complexity",
-	IfSameThenElse = "if_same_then_else" :: "if_same_then_else",
-	IfsSameCond = "ifs_same_cond" :: "ifs_same_cond",
 	InlineTable = "inline_table" :: "inline_table",
 	ManualTableClone = "manual_table_clone" :: "manual_table_clone",
 	MixedTable = "mixed_table" :: "mixed_table",
@@ -68,7 +61,6 @@ local Rule = table.freeze({
 	Shadowing = "shadowing" :: "shadowing",
 	StringMethodCall = "string_method_call" :: "string_method_call",
 	StringUnionEnum = "string_union_enum" :: "string_union_enum",
-	SuspiciousReverseLoop = "suspicious_reverse_loop" :: "suspicious_reverse_loop",
 	TostringInInterpolation = "tostring_in_interpolation" :: "tostring_in_interpolation",
 	UnbalancedAssignments = "unbalanced_assignments" :: "unbalanced_assignments",
 	UnscopedVariables = "unscoped_variables" :: "unscoped_variables",
