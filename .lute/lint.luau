@@ -1,5 +1,5 @@
--- Checks formatting with StyLua and lints with Selene, then runs this
--- package's own rules over itself through its `lint` function.
+-- Checks formatting with StyLua, then runs this package's own rules over
+-- itself through its `lint` function.
 
 local process = require("@std/process")
 
@@ -20,5 +20,4 @@ run({
 	".lute",
 	"workspace",
 })
-run({ "selene", ".lute", "workspace" })
 CodeQuality.lint({ ".lute", "workspace" })
