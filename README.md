@@ -60,18 +60,14 @@ To call `lute lint` yourself, pass one folder to `--rules` (or list multiple fol
 | ---------------------------- | --------------------------------------------------------------------------------------------------------- |
 | `bad_string_escape`          | An escape that doesn't exist, like `"\q"`, or a quote escaped where it doesn't need to be                 |
 | `compare_nan`                | `x == 0/0`, which is always false; use `x ~= x`                                                           |
-| `empty_loop`                 | A loop with an empty body                                                                                 |
 | `global_usage`               | Any use of `_G` that isn't a local                                                                        |
 | `high_cyclomatic_complexity` | A function with more branches, loops, `and`s, and `or`s than `maximum_complexity` allows                  |
-| `if_same_then_else`          | An `if` branch whose block repeats an earlier branch of the same `if`                                     |
-| `ifs_same_cond`              | An `elseif` whose condition repeats an earlier condition of the same `if`                                 |
 | `manual_table_clone`         | A loop that copies a fresh table's entries one by one, where `table.clone` does the same                  |
 | `mixed_table`                | A table constructor with both positional and keyed entries                                                |
 | `multiple_statements`        | More than one statement on a line                                                                         |
 | `must_use`                   | A Luau standard library call whose return value is discarded, as in a `math.max(x, y)` statement          |
 | `restricted_module_paths`    | A module path listed in the `restricted_paths` option                                                     |
 | `shadowing`                  | A local that redeclares a name already in scope                                                           |
-| `suspicious_reverse_loop`    | `for i = #t, 1 do`, which needs a step of `-1` to count down                                              |
 | `unbalanced_assignments`     | An assignment with more values than names, or fewer values without a trailing call                        |
 | `unscoped_variables`         | An assignment to a name no local declares, which makes a global                                           |
 
@@ -82,7 +78,7 @@ return {
 	lute = {
 		lint = {
 			ruleconfigs = {
-				empty_loop = { options = { comments_count = true } },
+				multiple_statements = { options = { one_line_if = "deny" } },
 			},
 		},
 	},
@@ -91,7 +87,6 @@ return {
 
 Options for the lints that take them:
 
-- `empty_loop` takes `comments_count`. When it's `true`, a loop whose body is only a comment isn't flagged.
 - `multiple_statements` takes `one_line_if`: `"break-return-only"` (the default) allows `if x then return end` on one line, `"allow"` allows any one-line `if` with a single statement, and `"deny"` allows none.
 - `high_cyclomatic_complexity` takes `maximum_complexity`, which defaults to `40`.
 - `shadowing` and `unscoped_variables` take `ignore_pattern`, which defaults to `"^_"`. `global_usage` also takes `ignore_pattern`, but it has no default, so every use of `_G` is flagged until a pattern is set. A pattern such as `"^_.*_$"` allows a field like `_G._foo_`.
@@ -171,7 +166,7 @@ The lints follow Selene 0.31.0. This section lists every place they don't, so a 
 
 These apply to every rule:
 
-- Every CodeQuality rule reports at warning severity. Selene reports `compare_nan`, `if_same_then_else`, `ifs_same_cond`, `restricted_module_paths`, and `suspicious_reverse_loop` as errors. To match it, set `severity = "error"` in the rule's entry under `ruleconfigs`.
+- Every CodeQuality rule reports at warning severity. Selene reports `compare_nan` and `restricted_module_paths` as errors. To match it, set `severity = "error"` in the rule's entry under `ruleconfigs`.
 - `high_cyclomatic_complexity` is on by default. Selene ships it off, but Lute has no way to ship a rule off. Set `off = true` in its entry under `ruleconfigs` to turn it off.
 - `-- selene: allow(...)` comments are ignored. Use `-- lute-lint-ignore(<rule>)` on the line above the statement.
 - Options go in `.config.luau`, not `selene.toml`, and there is no `std` setting. The Roblox engine API rules run in every project, where Selene runs its Roblox lints only when `std` includes `roblox`.
@@ -184,11 +179,8 @@ These apply to one rule or a group of them:
 | ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `bad_string_escape`                   | A malformed or out-of-range escape, like `"\x1"` or `"\u{110000}"`, is a Luau parse error, so the file fails to lint instead of getting this warning.                                                                                                                     |
 | `must_use`                            | Covers Luau standard library functions (plus `DebuggerManager`, `Enum.GetEnums`, and `UserSettings`); Roblox datatype statics are checked by `unused_return_value` instead. A call on a local, like `math.max(x, y)` after `local math = {}`, isn't flagged. Selene flags it. |
-| `empty_loop`                          | `comments_count` counts only a comment inside the loop's body. Selene counts one anywhere in the loop, so `while --[[ready?]] ready do end` passed there.                                                                                                                 |
 | `global_usage`                        | Only `_G` is flagged. Selene also flags `shared` under its Roblox std.                                                                                                                                                                                                    |
-| `if_same_then_else`, `ifs_same_cond`  | Two names spelled the same but bound differently, such as a local in one branch and a global in another, compare as different. Selene compares them as the same.                                                                                                          |
 | `manual_table_clone`                  | The table being copied must be `pairs(t)`, `ipairs(t)`, `next, t`, or a plain `t`. Selene also flags a loop over any other call, as in `for k, v in string.gmatch(text, p) do`, and suggests a `table.clone` that would throw. A local named `pairs`, `ipairs`, or `next`, or a loop over a local set from a call, isn't flagged either. |
-| `suspicious_reverse_loop`             | A hexadecimal end value, as in `for i = #t, 0x10 do`, isn't flagged. Selene flags it.                                                                                                                                                                                     |
 | `unscoped_variables`                  | An assignment to a standard library global with fields, such as `string = ...`, is flagged. Selene skips it.                                                                                                                                                              |
 
 Some Selene behavior looks like a bug but is kept, so the same code gets the same result:
@@ -199,7 +191,7 @@ Some Selene behavior looks like a bug but is kept, so the same code gets the sam
 
 These Selene lints have no rule here:
 
-- `almost_swapped`, `constant_table_comparison`, `divide_by_zero`, `duplicate_keys`, and `unused_variable` are built into Lute under the same names, as are `empty_if` (as `empty_if_block`) and `parenthese_conditions` (as `parenthesized_conditions`).
+- `almost_swapped`, `constant_table_comparison`, `divide_by_zero`, `duplicate_keys`, `empty_loop`, `ifs_same_cond`, `suspicious_reverse_loop`, and `unused_variable` are built into Lute and enabled by default, as are `empty_if` (as `empty_if_block`) and `parenthese_conditions` (as `parenthesized_conditions`). `if_same_then_else` is built into Lute off by default; enable it with `if_same_then_else = { off = false }` under `lute.lint.ruleconfigs` in `.config.luau`.
 - `undefined_variable`, `mismatched_arg_count`, `standard_library`, and `type_check_inside_call` are reported by `luau-lsp analyze` in strict mode.
 - `roblox_incorrect_roact_usage` needs Roblox class and property data from Selene's API dump. [#31](https://github.com/flipbook-labs/code-quality/issues/31) tracks porting it.
 

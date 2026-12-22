@@ -1,6 +1,6 @@
 --[[
 	Type-checks the repo's Luau with luau-lsp, in the strict mode set by
-	.luaurc. Run `lute setup` once first so the Lute typedefs exist locally. The
+	.config.luau. Run `lute setup` once first so the Lute typedefs exist locally. The
 	typedefs use read-only properties, which only the new type solver
 	understands, so analysis turns it on.
 ]]

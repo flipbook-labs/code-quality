@@ -87,17 +87,20 @@ local function evaluateEqual(left: Value, right: Value): Value
 			kind = "boolean",
 			value = true,
 		}
-	elseif left.kind == "boolean" and right.kind == "boolean" then
+	end
+	if left.kind == "boolean" and right.kind == "boolean" then
 		return {
 			kind = "boolean",
 			value = left.value == right.value,
 		}
-	elseif left.kind == "number" and right.kind == "number" then
+	end
+	if left.kind == "number" and right.kind == "number" then
 		return {
 			kind = "boolean",
 			value = left.value == right.value,
 		}
-	elseif left.kind == "string" and right.kind == "string" then
+	end
+	if left.kind == "string" and right.kind == "string" then
 		return {
 			kind = "boolean",
 			value = left.value == right.value,
@@ -196,7 +199,8 @@ local function evaluateBinary(operator: string, expr: syntax.CstExprBinary): Val
 			kind = "boolean",
 			value = compare(operator, left.value, right.value),
 		}
-	elseif left.kind == "string" and right.kind == "string" then
+	end
+	if left.kind == "string" and right.kind == "string" then
 		return {
 			kind = "boolean",
 			value = compare(operator, left.value, right.value),
@@ -396,9 +400,7 @@ function hasSideEffects(expr: syntax.CstExpr): boolean
 		return hasSideEffects(expr.expr)
 	elseif expr.tag == "table" then
 		for _, entry in expr.entries do
-			if hasSideEffects(entry.value) then
-				return true
-			elseif entry.kind == "general" and hasSideEffects(entry.key) then
+			if hasSideEffects(entry.value) or (entry.kind == "general" and hasSideEffects(entry.key)) then
 				return true
 			end
 		end

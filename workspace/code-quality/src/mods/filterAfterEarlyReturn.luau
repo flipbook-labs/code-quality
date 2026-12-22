@@ -31,11 +31,9 @@ local function findReturningDo(block: syntax.CstStatBlock): number?
 		end
 
 		local last = doStatement.body.statements[#doStatement.body.statements]
-		if last and utils.isStatReturn(last) then
-			return index
-		elseif last and (utils.isStatBreak(last) or utils.isStatContinue(last)) then
+		if last and (utils.isStatBreak(last) or utils.isStatContinue(last)) then
 			continue
-		elseif findReturningDo(doStatement.body) then
+		elseif (last and utils.isStatReturn(last)) or findReturningDo(doStatement.body) then
 			return index
 		end
 	end

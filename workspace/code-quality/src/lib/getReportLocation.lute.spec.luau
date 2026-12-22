@@ -101,15 +101,12 @@ test.suite("lute lint", function(suite)
 	end)
 
 	-- A function inside `typeof` puts whole statements inside a table type.
-	local FUNCTION_IN_TABLE_TYPE =
-		"type T = { f: typeof(function() local a, b = 1 while true do end a() b() for i = #x, 1 do end end) }"
+	local FUNCTION_IN_TABLE_TYPE = "type T = { f: typeof(function() local a, b = 1 a() b() end) }"
 
 	for _, case in
 		{
 			{ rule = "unbalancedAssignments", name = "unbalanced_assignments" },
-			{ rule = "emptyLoop", name = "empty_loop" },
 			{ rule = "multipleStatements", name = "multiple_statements" },
-			{ rule = "suspiciousReverseLoop", name = "suspicious_reverse_loop" },
 		}
 	do
 		suite:case(`reports {case.name} inside a table type`, function(assert)
