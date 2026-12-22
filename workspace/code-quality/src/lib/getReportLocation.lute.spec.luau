@@ -17,7 +17,7 @@ local function runLint(rulePath: string, source: string): string
 		"lint",
 		"--no-default-lints",
 		"--rules",
-		path.format(path.join(rulesPath, `{rulePath}.luau`)),
+		path.format(path.join(rulesPath, rulePath)),
 		"--string-input",
 		source,
 	})
@@ -89,7 +89,7 @@ test.suite("lute lint", function(suite)
 			"--config",
 			path.format(configPath),
 			"--rules",
-			path.format(path.join(rulesPath, "lints", "restrictedModulePaths.luau")),
+			path.format(path.join(rulesPath, "lints", "restrictedModulePaths")),
 			"--string-input",
 			"type T = { f: typeof(game.Foo.Bar) }",
 		})
