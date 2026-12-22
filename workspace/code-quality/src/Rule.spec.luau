@@ -10,8 +10,8 @@ test.suite("Rule", function(suite)
 		local onDisk: { string } = {}
 		for _, folder in { "lints", "style" } do
 			for _, entry in fs.listDirectory(path.join(rulesFolder, folder)) do
-				if entry.name:match("%.luau$") and not entry.name:match("%.spec%.luau$") then
-					local source = fs.readFileToString(path.join(rulesFolder, folder, entry.name))
+				if entry.type == "dir" then
+					local source = fs.readFileToString(path.join(rulesFolder, folder, entry.name, "init.luau"))
 					local name = source:match('NAME = "([%w_]+)"') or source:match('name = "([%w_]+)"')
 					assert.neq(name, nil)
 					table.insert(onDisk, name :: string)

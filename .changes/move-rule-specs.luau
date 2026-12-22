@@ -2,5 +2,5 @@ return {
 	bump = "patch",
 	category = "Fixes",
 	kind = "rules",
-	summary = "Move rule specs out of `src/rules` so `lute lint` loads rules cleanly on newer Lute releases.",
+	summary = "Give each rule its own folder with `init.luau` and exclude specs from `pkg.luau` so `lute lint` loads cleanly on newer Lute releases.",
 }

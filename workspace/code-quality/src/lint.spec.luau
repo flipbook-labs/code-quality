@@ -20,8 +20,8 @@ local function writeFile(relative: string, contents: string): string
 	return path.format(file)
 end
 
-local ESCAPE_RULE = path.format(path.join(rulesPath, "lints", "badStringEscape.luau"))
-local NO_ANY_RULE = path.format(path.join(rulesPath, "style", "noAny.luau"))
+local ESCAPE_RULE = path.format(path.join(rulesPath, "lints", "badStringEscape"))
+local NO_ANY_RULE = path.format(path.join(rulesPath, "style", "noAny"))
 
 test.suite("lint", function(suite)
 	suite:afterAll(function()
