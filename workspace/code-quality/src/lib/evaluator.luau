@@ -75,6 +75,7 @@ end
 local evaluate: (expr: syntax.CstExpr) -> Value
 
 local function evaluateEqual(left: Value, right: Value): Value
+	-- lute-lint-ignore(if_same_then_else)
 	if left.kind == "unknown" or right.kind == "unknown" then
 		return UNKNOWN
 	elseif left.kind ~= right.kind then
@@ -87,20 +88,17 @@ local function evaluateEqual(left: Value, right: Value): Value
 			kind = "boolean",
 			value = true,
 		}
-	end
-	if left.kind == "boolean" and right.kind == "boolean" then
+	elseif left.kind == "boolean" and right.kind == "boolean" then
 		return {
 			kind = "boolean",
 			value = left.value == right.value,
 		}
-	end
-	if left.kind == "number" and right.kind == "number" then
+	elseif left.kind == "number" and right.kind == "number" then
 		return {
 			kind = "boolean",
 			value = left.value == right.value,
 		}
-	end
-	if left.kind == "string" and right.kind == "string" then
+	elseif left.kind == "string" and right.kind == "string" then
 		return {
 			kind = "boolean",
 			value = left.value == right.value,
@@ -194,13 +192,13 @@ local function evaluateBinary(operator: string, expr: syntax.CstExprBinary): Val
 		return if a and b then { kind = "string", value = a .. b } else UNKNOWN
 	end
 
+	-- lute-lint-ignore(if_same_then_else)
 	if left.kind == "number" and right.kind == "number" then
 		return {
 			kind = "boolean",
 			value = compare(operator, left.value, right.value),
 		}
-	end
-	if left.kind == "string" and right.kind == "string" then
+	elseif left.kind == "string" and right.kind == "string" then
 		return {
 			kind = "boolean",
 			value = compare(operator, left.value, right.value),
