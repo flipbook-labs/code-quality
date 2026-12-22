@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local migration = require("./removeUnusedWhile")
-local transformSource = require("../lib/transformSource")
+local transformSource = require("@root/lib/transformSource")
 
 test.suite("removeUnusedWhile code mod", function(suite)
 	suite:case("removes a loop whose condition is always false", function(assert)

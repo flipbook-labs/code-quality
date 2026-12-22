@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local migration = require("./stringMethodCall")
-local transformSource = require("../lib/transformSource")
+local transformSource = require("@root/lib/transformSource")
 
 test.suite("stringMethodCall code mod", function(suite)
 	suite:case("moves the first argument in front of the call", function(assert)

@@ -1,6 +1,6 @@
 local parser = require("@std/syntax/parser")
 
-local types = require("../types")
+local types = require("@root/types")
 
 -- Runs one rule over a snippet of Luau source, the way `lute lint` would run
 -- it over a file. `options` stands in for the rule's `options` table from a

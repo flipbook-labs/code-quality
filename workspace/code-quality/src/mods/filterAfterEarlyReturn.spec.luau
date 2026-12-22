@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local migration = require("./filterAfterEarlyReturn")
-local transformSource = require("../lib/transformSource")
+local transformSource = require("@root/lib/transformSource")
 
 test.suite("filterAfterEarlyReturn code mod", function(suite)
 	suite:case("removes the statements after a block that returns", function(assert)

@@ -31,8 +31,8 @@ local syntaxTypes = require("@std/syntax/types")
 local transformTypes = require("@std/commands/transform/types")
 local visitor = require("@std/syntax/visitor")
 
-local codemodEdits = require("../lib/codemodEdits")
-local evaluator = require("../lib/evaluator")
+local codemodEdits = require("@root/lib/codemodEdits")
+local evaluator = require("@root/lib/evaluator")
 
 local function transform(context: transformTypes.Context): syntaxTypes.Replacements
 	local replacements: syntaxTypes.Replacements = {}

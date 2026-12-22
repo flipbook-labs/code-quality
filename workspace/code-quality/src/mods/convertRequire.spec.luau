@@ -5,7 +5,7 @@ local system = require("@std/system")
 local test = require("@std/test")
 
 local migration = require("./convertRequire")
-local transformSource = require("../lib/transformSource")
+local transformSource = require("@root/lib/transformSource")
 
 --[[
 	A project laid out the way Rojo would build it: `Packages` holds the
