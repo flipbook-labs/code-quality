@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local lintSource = require("@root/lib/lintSource")
-local rule = require("@root/rules/style/preferAnnotation")
+local rule = require("../preferAnnotation")
 
 test.suite("prefer_annotation", function(suite)
 	suite:case("flags a local initialized with a cast table", function(assert)

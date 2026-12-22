@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local lintSource = require("@root/lib/lintSource")
-local rule = require("@root/rules/lints/mustUse")
+local rule = require("../mustUse")
 
 test.suite("must_use", function(suite)
 	suite:case("flags a standard library call whose result is discarded", function(assert)

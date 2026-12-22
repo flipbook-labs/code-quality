@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local lintSource = require("@root/lib/lintSource")
-local rule = require("@root/rules/lints/badStringEscape")
+local rule = require("../badStringEscape")
 
 test.suite("bad_string_escape", function(suite)
 	suite:case("leaves valid escapes alone", function(assert)

@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local lintSource = require("@root/lib/lintSource")
-local rule = require("@root/rules/lints/suspiciousReverseLoop")
+local rule = require("../suspiciousReverseLoop")
 
 test.suite("suspicious_reverse_loop", function(suite)
 	suite:case("flags a loop from a length down to 1 with no step", function(assert)

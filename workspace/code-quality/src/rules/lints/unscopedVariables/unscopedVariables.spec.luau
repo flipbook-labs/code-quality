@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local lintSource = require("@root/lib/lintSource")
-local rule = require("@root/rules/lints/unscopedVariables")
+local rule = require("../unscopedVariables")
 
 -- Selene's own unscoped_variables fixture. `bar` and `baz` are reported, and
 -- the `foo` and `bar` assignments that follow a local declaration are not.

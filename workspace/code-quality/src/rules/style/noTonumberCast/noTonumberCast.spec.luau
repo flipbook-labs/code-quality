@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local lintSource = require("@root/lib/lintSource")
-local rule = require("@root/rules/style/noTonumberCast")
+local rule = require("../noTonumberCast")
 
 test.suite("no_tonumber_cast", function(suite)
 	suite:case("flags a cast on `tonumber`'s result", function(assert)

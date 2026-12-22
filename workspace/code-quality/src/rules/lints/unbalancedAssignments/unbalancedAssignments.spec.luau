@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local lintSource = require("@root/lib/lintSource")
-local rule = require("@root/rules/lints/unbalancedAssignments")
+local rule = require("../unbalancedAssignments")
 
 test.suite("unbalanced_assignments", function(suite)
 	suite:case("flags too few values", function(assert)

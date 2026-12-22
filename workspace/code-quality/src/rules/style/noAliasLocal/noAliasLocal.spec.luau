@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local lintSource = require("@root/lib/lintSource")
-local rule = require("@root/rules/style/noAliasLocal")
+local rule = require("../noAliasLocal")
 
 test.suite("no_alias_local", function(suite)
 	suite:case("flags copying a parameter's field into a local", function(assert)

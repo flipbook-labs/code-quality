@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local lintSource = require("@root/lib/lintSource")
-local rule = require("@root/rules/style/preferGenericIteration")
+local rule = require("../preferGenericIteration")
 
 test.suite("prefer_generic_iteration", function(suite)
 	suite:case("flags `pairs`", function(assert)

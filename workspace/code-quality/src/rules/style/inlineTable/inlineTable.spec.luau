@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local lintSource = require("@root/lib/lintSource")
-local rule = require("@root/rules/style/inlineTable")
+local rule = require("../inlineTable")
 
 test.suite("inline_table", function(suite)
 	suite:case("flags four array elements on one line", function(assert)

@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local lintSource = require("@root/lib/lintSource")
-local rule = require("@root/rules/lints/globalUsage")
+local rule = require("../globalUsage")
 
 test.suite("global_usage", function(suite)
 	suite:case("matches Selene's fixture", function(assert)

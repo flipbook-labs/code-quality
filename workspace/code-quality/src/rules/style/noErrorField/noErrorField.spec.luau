@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local lintSource = require("@root/lib/lintSource")
-local rule = require("@root/rules/style/noErrorField")
+local rule = require("../noErrorField")
 
 test.suite("no_error_field", function(suite)
 	suite:case("flags an `error` field in a table constructor", function(assert)

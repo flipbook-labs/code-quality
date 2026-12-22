@@ -1,7 +1,7 @@
 local test = require("@std/test")
 
 local lintSource = require("@root/lib/lintSource")
-local rule = require("@root/rules/lints/manualTableClone")
+local rule = require("../manualTableClone")
 
 test.suite("manual_table_clone", function(suite)
 	suite:case("flags a pairs copy into a fresh table", function(assert)
